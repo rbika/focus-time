@@ -80,7 +80,7 @@ where
 /// `UNUserNotificationCenter` throws (and aborts the process) unless the main
 /// bundle is a `.app`. `tauri dev` runs the bare binary but still embeds an
 /// `Info.plist`, so a bundle identifier alone is not proof of a bundle.
-fn is_app_bundle_path(path: &Path) -> bool {
+pub(crate) fn is_app_bundle_path(path: &Path) -> bool {
     path.extension().is_some_and(|ext| ext == "app")
 }
 

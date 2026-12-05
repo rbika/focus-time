@@ -379,9 +379,11 @@ pub async fn install_and_restart(app: AppHandle) -> Result<(), String> {
         tauri::async_runtime::spawn_blocking(move || (update.install(&bytes), update, bytes)).await;
 
     let err = match install_result {
-        Ok((Ok(()), _, _)) => {
+        Ok((Ok(()), update, _)) => {
             crate::commands::pause_for_quit(&app);
-            app.restart()
+            let _ = crate::update_relaunch::mark(&crate::app_data_dir(&app), &update.version);
+            crate::update_relaunch::relaunch(&app);
+            return Ok(());
         }
         Ok((Err(err), update, bytes)) => {
             let version = update.version.clone();

@@ -9,6 +9,7 @@ mod sleep;
 mod sound;
 mod timer;
 mod tray;
+mod update_relaunch;
 mod updater;
 mod window;
 
@@ -81,10 +82,9 @@ pub fn run() {
                 window::unbind_cut_key_equivalent();
             }
 
-            let data_dir = app
-                .path()
-                .app_data_dir()
-                .unwrap_or_else(|_| PathBuf::from(".").join("focus-time-data"));
+            let data_dir = app_data_dir(app.handle());
+            let relaunched_after_update =
+                update_relaunch::take(&data_dir, &app.package_info().version.to_string());
             let persistence = Persistence::new(data_dir.clone());
             let entries = entries::EntriesStore::new(data_dir);
             let (settings, engine, main_window_position, updater_meta, finished) =
@@ -108,6 +108,9 @@ pub fn run() {
             tray::position_main_window(app.handle());
             if let Some(window) = app.get_webview_window("main") {
                 window::apply_dev_always_on_top(&window);
+            }
+            if relaunched_after_update {
+                let _ = commands::show_timer_window(app.handle().clone());
             }
             notification::install(app.handle());
             start_tick_loop(app.handle().clone());
@@ -149,6 +152,12 @@ pub fn run() {
 fn load_dev_dotenv() {
     let _ = dotenvy::from_filename(".env.local");
     let _ = dotenvy::dotenv();
+}
+
+pub(crate) fn app_data_dir(app: &tauri::AppHandle) -> PathBuf {
+    app.path()
+        .app_data_dir()
+        .unwrap_or_else(|_| PathBuf::from(".").join("focus-time-data"))
 }
 
 fn sync_autostart(app: &tauri::AppHandle) {
