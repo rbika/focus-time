@@ -28,6 +28,7 @@ import {
   PRIMARY_ACTION_CLASS,
   READOUT_CLASS,
   READOUT_HEIGHT_CLASS,
+  READOUT_SLOT_CLASS,
   READOUT_WIDTH_CLASS,
   SECONDARY_ACTION_CLASS,
   TimerBody,
@@ -462,7 +463,7 @@ export function TimerView() {
                   frame={modeFade.frames.timer}
                   animate={modeFade.animate}
                   mounted={modeFade.mounted.timer}
-                  className="col-start-1 row-start-1"
+                  className={cn('col-start-1 row-start-1', READOUT_SLOT_CLASS)}
                 >
                   <DurationInput
                     value={mask}
@@ -488,7 +489,7 @@ export function TimerView() {
                   frame={modeFade.frames.stopwatch}
                   animate={modeFade.animate}
                   mounted={modeFade.mounted.stopwatch}
-                  className="col-start-1 row-start-1"
+                  className={cn('col-start-1 row-start-1', READOUT_SLOT_CLASS)}
                 >
                   <span className={cn(READOUT_CLASS, 'opacity-50')}>
                     00:00:00
@@ -498,7 +499,7 @@ export function TimerView() {
                   frame={modeFade.frames.pomodoro}
                   animate={modeFade.animate}
                   mounted={modeFade.mounted.pomodoro}
-                  className="col-start-1 row-start-1"
+                  className={cn('col-start-1 row-start-1', READOUT_SLOT_CLASS)}
                 >
                   <span className={cn(READOUT_CLASS, 'opacity-50')}>
                     {pomodoroIdleLabelRef.current}

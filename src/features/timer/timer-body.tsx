@@ -6,6 +6,13 @@ export const READOUT_CLASS =
 
 export const READOUT_HEIGHT_CLASS = 'h-[68px]'
 
+/**
+ * Box for each stacked idle readout (Timer input, Stopwatch and Pomodoro
+ * placeholders): full row height with the digits vertically centred, so
+ * switching modes or starting never moves them up or down.
+ */
+export const READOUT_SLOT_CLASS = `flex ${READOUT_HEIGHT_CLASS} items-center`
+
 /** Width of the readout, so the meta row can center under it. */
 export const READOUT_WIDTH_CLASS = 'w-[284px]'
 
