@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 
 import {
   BellIcon,
@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
+import { WindowTitleBar } from '@/components/window-title-bar'
 import { CROSSFADE_NUDGE_PX } from '@/features/crossfade/crossfade'
 import { CrossfadeSlot } from '@/features/crossfade/crossfade-slot'
 import {
@@ -20,9 +21,17 @@ import {
 import { useDialogOverlay } from '@/features/dialog/use-dialog-overlay'
 import { DurationInput } from '@/features/timer/duration-input'
 import { MODES, ModeSwitch } from '@/features/timer/mode-switch'
-import { phaseLabel } from '@/features/timer/pomodoro'
+import { clockLabel, runningTitle } from '@/features/timer/readout'
 import { RunningIntervalDialog } from '@/features/timer/running-interval-dialog'
 import { SessionDots } from '@/features/timer/session-dots'
+import {
+  PRIMARY_ACTION_CLASS,
+  READOUT_CLASS,
+  READOUT_HEIGHT_CLASS,
+  READOUT_WIDTH_CLASS,
+  SECONDARY_ACTION_CLASS,
+  TimerBody,
+} from '@/features/timer/timer-body'
 import { TimerProgress } from '@/features/timer/timer-progress'
 import { api, onMainWindowHidden } from '@/lib/tauri'
 import type { TimerMode } from '@/lib/tauri'
@@ -279,10 +288,23 @@ export function TimerView() {
     }
   }, [snapDialog])
 
+  const titleBar = (center?: ReactNode) => (
+    <WindowTitleBar
+      size="large"
+      onOpenEntries={() => void api.openEntries()}
+      onOpenSettings={() => void api.openSettings()}
+    >
+      {center}
+    </WindowTitleBar>
+  )
+
   if (!ready || !snapshot) {
     return (
-      <div className="flex h-full items-center justify-center text-sm text-neutral-500">
-        Loading…
+      <div className="flex h-full flex-col">
+        {titleBar()}
+        <div className="flex flex-1 items-center justify-center text-sm text-neutral-500">
+          Loading…
+        </div>
       </div>
     )
   }
@@ -292,23 +314,51 @@ export function TimerView() {
   const isStopwatch = snapshot.mode === 'stopwatch'
   const isPomodoro = snapshot.mode === 'pomodoro'
   if (isPomodoro) pomodoroIdleLabelRef.current = snapshot.formatted
-  const isCountdown = !isStopwatch
   const onBreak = snapshot.isBreak
   const canStart =
     isStopwatch ||
     (isPomodoro ? snapshot.durationSecs > 0 : maskToSecs(mask) > 0)
-  const endsAt = isRunning
-    ? new Date(Date.now() + snapshot.remainingSecs * 1000).toLocaleTimeString(
-        undefined,
-        { hour: 'numeric', minute: '2-digit' },
-      )
-    : '--:--'
+  const now = new Date()
   const configuredPresets = (settings?.presets ?? []).flatMap((secs, index) =>
     secs != null && secs > 0 ? [{ index, secs }] : [],
   )
+  const dimWhenPaused = cn(
+    'transition-opacity duration-200',
+    isPaused && 'opacity-60',
+  )
+  const ModeIcon = isStopwatch ? Timer : isPomodoro ? CircleIcon : Hourglass
 
   return (
     <div className="flex h-full flex-col">
+      {titleBar(
+        <div className="grid place-items-center">
+          <CrossfadeSlot
+            frame={runFade.frames.idle}
+            animate={runFade.animate}
+            mounted={runFade.mounted.idle}
+            className="col-start-1 row-start-1"
+          >
+            <ModeSwitch mode={snapshot.mode} onChange={handleModeChange} />
+          </CrossfadeSlot>
+          <CrossfadeSlot
+            frame={runFade.frames.running}
+            animate={runFade.animate}
+            mounted={runFade.mounted.running}
+            className="col-start-1 row-start-1"
+          >
+            <h1
+              data-tauri-drag-region
+              className={cn(
+                'flex items-center gap-2 text-[15px] font-semibold whitespace-nowrap text-neutral-900 select-none dark:text-neutral-50',
+                dimWhenPaused,
+              )}
+            >
+              <ModeIcon className="h-4 w-4" aria-hidden />
+              {runningTitle(snapshot)}
+            </h1>
+          </CrossfadeSlot>
+        </div>,
+      )}
       <main className="relative min-h-0 flex-1">
         <CrossfadeSlot
           frame={runFade.frames.running}
@@ -316,121 +366,88 @@ export function TimerView() {
           mounted={runFade.mounted.running}
           className="absolute inset-0"
         >
-          <div className="flex h-full w-full flex-col items-center justify-between gap-3 px-4 pt-1 pb-4">
-            <div
-              className={cn(
-                'flex h-7 w-full shrink-0 items-center justify-center gap-1.5 text-sm font-medium text-neutral-900 transition-opacity duration-200 dark:text-neutral-50',
-                isPaused && 'opacity-60',
-              )}
-              aria-label={
-                isPomodoro
-                  ? 'Pomodoro mode'
-                  : isStopwatch
-                    ? 'Stopwatch mode'
-                    : 'Timer mode'
-              }
-            >
-              {isStopwatch ? (
-                <>
-                  <Timer className="h-4 w-4" aria-hidden />
-                  Stopwatch
-                </>
-              ) : isPomodoro ? (
-                <div className="flex items-center gap-1.5">
-                  <CircleIcon className="h-3.5 w-3.5" aria-hidden />
-                  {phaseLabel(snapshot.phase)}:{' '}
-                  {secsToCompact(snapshot.durationSecs)}
-                </div>
-              ) : (
-                <div className="flex w-full items-center justify-center gap-4 px-5">
-                  <div className="flex items-center gap-1.5">
-                    <Hourglass className="h-3.5 w-3.5" aria-hidden />
-                    Timer: {secsToCompact(snapshot.durationSecs)}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <div className="flex w-full flex-col items-center gap-1">
+          <TimerBody
+            readout={
               <time
                 dateTime={`PT${isStopwatch ? snapshot.elapsedSecs : snapshot.remainingSecs}S`}
                 aria-live="polite"
                 aria-atomic="true"
-                className={cn(
-                  'text-4xl font-light tracking-tight text-neutral-900 tabular-nums transition-opacity duration-200 dark:text-neutral-50',
-                  isPaused && 'opacity-60',
-                )}
+                className={cn(READOUT_CLASS, dimWhenPaused)}
               >
                 {snapshot.formatted}
               </time>
-
+            }
+            actions={
+              <>
+                <Button
+                  variant="secondary"
+                  onClick={handleCancel}
+                  aria-label="Cancel timer"
+                  className={SECONDARY_ACTION_CLASS}
+                >
+                  <X className="size-[18px]" aria-hidden />
+                </Button>
+                {onBreak ? (
+                  <Button
+                    variant="secondary"
+                    onClick={() => void skip()}
+                    aria-label="Skip break"
+                    className={cn(SECONDARY_ACTION_CLASS, 'text-base')}
+                  >
+                    Skip
+                  </Button>
+                ) : null}
+                <Button
+                  onClick={() => void togglePause()}
+                  aria-label={
+                    isRunning ? 'Pause' : isPaused ? 'Resume' : 'Start'
+                  }
+                  className={cn(PRIMARY_ACTION_CLASS, onBreak && 'w-28')}
+                >
+                  {isRunning ? (
+                    <Pause className="size-4" aria-hidden />
+                  ) : (
+                    <Play className="size-4 fill-current" aria-hidden />
+                  )}
+                  {isRunning ? 'Pause' : isPaused ? 'Resume' : 'Start'}
+                </Button>
+              </>
+            }
+            meta={
               <div
                 className={cn(
-                  'mb-2 flex w-full flex-col items-center gap-3 text-xs text-neutral-500 dark:text-neutral-400',
-                  isPaused && 'opacity-60',
+                  'flex w-full items-center gap-6 text-[13px] text-neutral-500 tabular-nums dark:text-neutral-400',
+                  dimWhenPaused,
                 )}
                 aria-live="polite"
               >
-                {isCountdown ? (
-                  <div className="mt-2 flex w-44 flex-col items-center gap-1.5">
-                    <TimerProgress
-                      remainingSecs={snapshot.remainingSecs}
-                      durationSecs={snapshot.durationSecs}
-                      running={isRunning}
-                    />
-                    <div className="flex w-full items-center justify-center gap-2">
-                      <span
-                        key={isRunning ? 'ends-at' : 'ends-at-none'}
-                        className="flex w-20 items-center justify-center gap-1 text-left"
-                      >
-                        <BellIcon className="mt-px h-3 w-3" aria-hidden />{' '}
-                        {endsAt}
-                      </span>
-                      {isPomodoro ? (
-                        <SessionDots
-                          completed={snapshot.completedSessions}
-                          total={snapshot.sessionsUntilLongBreak}
-                        />
-                      ) : null}
-                    </div>
-                  </div>
-                ) : null}
-              </div>
-            </div>
-
-            <div className="flex w-full items-center justify-center gap-2">
-              <Button
-                variant="secondary"
-                onClick={handleCancel}
-                aria-label="Cancel timer"
-                className="gap-1.5"
-              >
-                <X className="h-3.5 w-3.5" aria-hidden />
-              </Button>
-              {onBreak ? (
-                <Button
-                  variant="secondary"
-                  onClick={() => void skip()}
-                  aria-label="Skip break"
-                  className="gap-1.5"
-                >
-                  Skip
-                </Button>
-              ) : null}
-              <Button
-                onClick={() => void togglePause()}
-                aria-label={isRunning ? 'Pause' : isPaused ? 'Resume' : 'Start'}
-                className="w-28 gap-1.5"
-              >
-                {isRunning ? (
-                  <Pause className="h-3.5 w-3.5" aria-hidden />
+                {isStopwatch ? (
+                  <span>{clockLabel('started', snapshot, now)}</span>
                 ) : (
-                  <Play className="h-3.5 w-3.5" aria-hidden />
+                  <>
+                    <div className="min-w-0 flex-1">
+                      <TimerProgress
+                        remainingSecs={snapshot.remainingSecs}
+                        durationSecs={snapshot.durationSecs}
+                        running={isRunning}
+                      />
+                    </div>
+                    {isPomodoro ? (
+                      <SessionDots
+                        completed={snapshot.completedSessions}
+                        total={snapshot.sessionsUntilLongBreak}
+                        isBreak={onBreak}
+                      />
+                    ) : null}
+                    <span className="flex shrink-0 items-center gap-1.5">
+                      <BellIcon className="size-3.5" aria-hidden />
+                      {clockLabel('ends', snapshot, now)}
+                    </span>
+                  </>
                 )}
-                {isRunning ? 'Pause' : isPaused ? 'Resume' : 'Start'}
-              </Button>
-            </div>
-          </div>
+              </div>
+            }
+          />
         </CrossfadeSlot>
         <CrossfadeSlot
           frame={runFade.frames.idle}
@@ -438,17 +455,15 @@ export function TimerView() {
           mounted={runFade.mounted.idle}
           className="absolute inset-0"
         >
-          <div className="flex h-full w-full min-w-0 flex-col items-center justify-between gap-3 px-4 pt-1 pb-4">
-            <ModeSwitch mode={snapshot.mode} onChange={handleModeChange} />
-
-            <div className="grid w-full place-items-center overflow-hidden py-2">
-              <CrossfadeSlot
-                frame={modeFade.frames.timer}
-                animate={modeFade.animate}
-                mounted={modeFade.mounted.timer}
-                className="col-start-1 row-start-1"
-              >
-                <div className="flex flex-col items-center gap-1.5">
+          <TimerBody
+            readout={
+              <div className="grid">
+                <CrossfadeSlot
+                  frame={modeFade.frames.timer}
+                  animate={modeFade.animate}
+                  mounted={modeFade.mounted.timer}
+                  className="col-start-1 row-start-1"
+                >
                   <DurationInput
                     value={mask}
                     onChange={handleMaskChange}
@@ -462,71 +477,77 @@ export function TimerView() {
                       void commitDuration(normalized)
                     }}
                     onCommit={() => void handleStart()}
+                    className={cn(
+                      READOUT_HEIGHT_CLASS,
+                      READOUT_WIDTH_CLASS,
+                      'rounded-xl text-[52px] font-light tracking-tight',
+                    )}
                   />
-
-                  {configuredPresets.length > 0 ? (
-                    <div className="flex w-full justify-center gap-1.5">
-                      <div className="flex min-w-0 justify-center gap-1.5">
-                        {configuredPresets.map(({ index, secs }) => (
-                          <button
-                            key={index}
-                            type="button"
-                            onClick={() => applyPreset(secs)}
-                            aria-label={`Use preset ${secsToCompact(secs)}`}
-                            className="h-6 min-w-0 rounded px-2 text-[13px] text-neutral-600 transition-colors hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-700/70"
-                          >
-                            {secsToCompact(secs)}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  ) : null}
-                </div>
-              </CrossfadeSlot>
-              <CrossfadeSlot
-                frame={modeFade.frames.stopwatch}
-                animate={modeFade.animate}
-                mounted={modeFade.mounted.stopwatch}
-                className="col-start-1 row-start-1"
-              >
-                <div className="mb-4 text-center text-4xl font-light tracking-tight text-neutral-900 tabular-nums opacity-60 dark:text-neutral-50">
-                  00:00:00
-                </div>
-              </CrossfadeSlot>
-              <CrossfadeSlot
-                frame={modeFade.frames.pomodoro}
-                animate={modeFade.animate}
-                mounted={modeFade.mounted.pomodoro}
-                className="col-start-1 row-start-1"
-              >
-                <div className="flex flex-col items-center gap-1.5">
-                  <p className="mb-4 text-center text-4xl font-light tracking-tight text-neutral-900 tabular-nums opacity-60 dark:text-neutral-50">
+                </CrossfadeSlot>
+                <CrossfadeSlot
+                  frame={modeFade.frames.stopwatch}
+                  animate={modeFade.animate}
+                  mounted={modeFade.mounted.stopwatch}
+                  className="col-start-1 row-start-1"
+                >
+                  <span className={cn(READOUT_CLASS, 'opacity-50')}>
+                    00:00:00
+                  </span>
+                </CrossfadeSlot>
+                <CrossfadeSlot
+                  frame={modeFade.frames.pomodoro}
+                  animate={modeFade.animate}
+                  mounted={modeFade.mounted.pomodoro}
+                  className="col-start-1 row-start-1"
+                >
+                  <span className={cn(READOUT_CLASS, 'opacity-50')}>
                     {pomodoroIdleLabelRef.current}
-                  </p>
-                </div>
+                  </span>
+                </CrossfadeSlot>
+              </div>
+            }
+            actions={
+              <>
+                <Button
+                  variant="secondary"
+                  disabled
+                  aria-label="Cancel timer"
+                  className={SECONDARY_ACTION_CLASS}
+                >
+                  <X className="size-[18px]" aria-hidden />
+                </Button>
+                <Button
+                  onClick={() => void handleStart()}
+                  disabled={!canStart}
+                  aria-label="Start"
+                  className={PRIMARY_ACTION_CLASS}
+                >
+                  <Play className="size-4 fill-current" aria-hidden />
+                  Start
+                </Button>
+              </>
+            }
+            meta={
+              <CrossfadeSlot
+                frame={modeFade.frames.timer}
+                animate={modeFade.animate}
+                mounted={modeFade.mounted.timer && configuredPresets.length > 0}
+                className={cn('flex justify-center gap-2', READOUT_WIDTH_CLASS)}
+              >
+                {configuredPresets.map(({ index, secs }) => (
+                  <button
+                    key={index}
+                    type="button"
+                    onClick={() => applyPreset(secs)}
+                    aria-label={`Use preset ${secsToCompact(secs)}`}
+                    className="h-[26px] min-w-0 rounded-full bg-neutral-100 px-3 text-[13px] text-neutral-700 transition-colors hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700"
+                  >
+                    {secsToCompact(secs)}
+                  </button>
+                ))}
               </CrossfadeSlot>
-            </div>
-
-            <div className="flex w-full items-center justify-center gap-2">
-              <Button
-                variant="secondary"
-                disabled
-                aria-label="Cancel timer"
-                className="gap-1.5"
-              >
-                <X className="h-3.5 w-3.5" aria-hidden />
-              </Button>
-              <Button
-                onClick={() => void handleStart()}
-                disabled={!canStart}
-                aria-label="Start"
-                className="w-28 gap-1.5"
-              >
-                <Play className="h-3.5 w-3.5" aria-hidden />
-                Start
-              </Button>
-            </div>
-          </div>
+            }
+          />
         </CrossfadeSlot>
       </main>
       <RunningIntervalDialog

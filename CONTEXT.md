@@ -24,6 +24,11 @@ The local clock time the current countdown Interval will complete. Shown on the 
 
 _Avoid: end time (that is an Entry's end). Deadline. Do not treat a paused or Waiting countdown as having an Ends at. Do not show it on Stopwatch._
 
+**Started at**:
+The local clock time the active Stopwatch Interval began. Shown on the running view while the engine status is `running`. Because Resume always begins a new Interval, Started at moves to the Resume time. While paused the readout is `--:--`. Only Stopwatch has Started at.
+
+_Avoid: treating Started at as the first Start of the run. Do not show it on a countdown (that has Ends at)._
+
 **Discard**:
 Ending a running Interval without recording an Entry. The engine returns to Idle.
 
@@ -90,12 +95,12 @@ An Entry created from the Entries window rather than from a finished interval. N
 The sum of Entry durations, regardless of type (Timer, Stopwatch, Pomodoro, or Manual). Breaks are not Entries and are not included.
 
 **Timer window**:
-The window opened and hidden by a tray left-click. It always shows the timer on the left and Dashboard on the right, separated by a thin line below a full-width title bar. Settings, the Entries window, and the Update progress window are separate windows. A Notification click always shows and focuses this window — it never toggles hide, never closes siblings, and never moves focus into them. A leftover banner after quit relaunches the app and opens this window the same way. The relaunch after Install and restart also opens this window; an ordinary launch, including at login, does not. ⌘1 cycles Timer / Stopwatch / Pomodoro while idle or completed and not Waiting; it does not show or hide this window. Save or Discard overlays the timer and Dashboard; the title bar stays clickable.
+The window opened and hidden by a tray left-click. It always shows a title row (mode switch while idle, running title otherwise), the timer below it, and Dashboard as a full-width footer strip. Settings, the Entries window, and the Update progress window are separate windows. A Notification click always shows and focuses this window — it never toggles hide, never closes siblings, and never moves focus into them. A leftover banner after quit relaunches the app and opens this window the same way. The relaunch after Install and restart also opens this window; an ordinary launch, including at login, does not. ⌘1 cycles Timer / Stopwatch / Pomodoro while idle or completed and not Waiting; it does not show or hide this window. Save or Discard overlays the timer and Dashboard; the title bar stays clickable.
 
 _Avoid: main window. Do not treat Dashboard or the Entries list as views swapped inside this window. Do not treat a Notification click as ⌘1 or as a tray toggle. Do not cycle mode while running, paused, or Waiting._
 
 **Dashboard**:
-The right-hand pane of the Timer window. A Focus Time heading, then Today, This Week, and This Month focused-time totals, including the active interval except during a Break. While a non-break Interval is running, Today shows a live indicator. It is not a Period and has no year.
+The footer strip of the Timer window: Today, This Week, and This Month focused-time totals (labelled Today, Week, Month), including the active interval except during a Break. While a non-break Interval is running, Today shows a live indicator. It is not a Period and has no year.
 
 _Avoid: Stats. Do not treat Dashboard as its own window, as a tab, or as a list of Entries. Do not put an All entries control here._
 

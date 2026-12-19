@@ -25,7 +25,7 @@ export function TimerProgress({ remainingSecs, durationSecs, running }: Props) {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(percent)}
-      className="h-1 w-full overflow-hidden rounded-full bg-neutral-300 dark:bg-neutral-700"
+      className="h-1 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-700"
     >
       <div
         // Remounting restarts the animation from the fresh snapshot.

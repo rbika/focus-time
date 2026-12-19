@@ -16,16 +16,25 @@ export function ModeSwitch({ mode, onChange }: Props) {
         if (value === mode) return
         if (MODES.includes(value as TimerMode)) onChange(value as TimerMode)
       }}
-      className="w-full shrink-0 gap-0"
+      className="shrink-0 gap-0"
     >
-      <TabsList className="mx-auto shrink-0">
-        <TabsTrigger value="timer" className="w-[4.75rem] text-xs">
+      <TabsList className="shrink-0 rounded-[10px]">
+        <TabsTrigger
+          value="timer"
+          className="w-[84px] rounded-[7px] text-[13px]"
+        >
           Timer
         </TabsTrigger>
-        <TabsTrigger value="stopwatch" className="w-[4.75rem] text-xs">
+        <TabsTrigger
+          value="stopwatch"
+          className="w-[84px] rounded-[7px] text-[13px]"
+        >
           Stopwatch
         </TabsTrigger>
-        <TabsTrigger value="pomodoro" className="w-[4.75rem] text-xs">
+        <TabsTrigger
+          value="pomodoro"
+          className="w-[84px] rounded-[7px] text-[13px]"
+        >
           Pomodoro
         </TabsTrigger>
       </TabsList>

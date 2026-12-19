@@ -1,3 +1,5 @@
+import { Fragment } from 'react'
+
 import { isTodayLive } from '@/features/dashboard/live-totals'
 import { useLiveTotals } from '@/features/dashboard/use-live-totals'
 import { useTimerStore } from '@/store/timer-store'
@@ -9,7 +11,7 @@ function formatTotal(seconds: number | undefined): string {
   return secsToSummaryLabel(seconds)
 }
 
-function TotalRow({
+function Total({
   label,
   seconds,
   live,
@@ -19,35 +21,46 @@ function TotalRow({
   live?: boolean
 }) {
   return (
-    <div className="flex flex-col gap-0.5">
-      <span className="flex items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400">
-        {label}
-        {live ? (
-          <span
-            className="pulse-dot size-1.5 shrink-0 rounded-full bg-current text-neutral-300 dark:text-neutral-600"
-            aria-label="Running"
-          />
-        ) : null}
+    <span className="flex items-center gap-1.5">
+      <span className="text-neutral-500 dark:text-neutral-400">{label}</span>
+      {live ? (
+        <span
+          className="pulse-dot size-1.5 shrink-0 rounded-full bg-current text-neutral-300 dark:text-neutral-600"
+          aria-label="Running"
+        />
+      ) : null}
+      <span className="font-semibold text-neutral-900 tabular-nums dark:text-neutral-50">
+        {formatTotal(seconds)}
       </span>
-      <span className="text-xl tabular-nums">{formatTotal(seconds)}</span>
-    </div>
+    </span>
   )
 }
 
+/** Focused-time totals, shown as the Timer window's footer strip. */
 export function Dashboard() {
   const totals = useLiveTotals()
   const todayLive = useTimerStore((s) => isTodayLive(s.snapshot))
+  const items = [
+    { label: 'Today', seconds: totals?.today, live: todayLive },
+    { label: 'Week', seconds: totals?.thisWeek },
+    { label: 'Month', seconds: totals?.thisMonth },
+  ]
 
   return (
-    <div className="flex h-full flex-col px-4 pt-1 pb-4">
-      {/* <h2 className="flex h-8 shrink-0 items-center text-sm font-medium text-neutral-900 dark:text-neutral-50">
-        Focus Time
-      </h2> */}
-      <div className="flex flex-col gap-4 pt-3">
-        <TotalRow label="Today" seconds={totals?.today} live={todayLive} />
-        <TotalRow label="This Week" seconds={totals?.thisWeek} />
-        <TotalRow label="This Month" seconds={totals?.thisMonth} />
-      </div>
-    </div>
+    <footer className="flex h-12 shrink-0 items-center justify-center gap-4 border-t border-neutral-200 text-[13px] select-none dark:border-neutral-800">
+      {items.map((item, index) => (
+        <Fragment key={item.label}>
+          {index > 0 ? (
+            <span
+              className="text-neutral-300 dark:text-neutral-600"
+              aria-hidden
+            >
+              ·
+            </span>
+          ) : null}
+          <Total {...item} />
+        </Fragment>
+      ))}
+    </footer>
   )
 }

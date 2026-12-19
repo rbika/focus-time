@@ -1,27 +1,66 @@
+import type { ReactNode } from 'react'
+
 import { BoltIcon, List } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
+import { cn } from '@/utils/cn'
+
+type Size = 'default' | 'large'
+
+const BAR_CLASS: Record<Size, string> = {
+  default: 'h-8',
+  // Matches the main window's offset traffic lights (trafficLightPosition).
+  large: 'h-[54px]',
+}
+
+const ICON_BUTTON_CLASS =
+  'absolute rounded-xl p-0 opacity-60 transition-opacity hover:bg-transparent hover:opacity-100 dark:hover:bg-transparent'
+
+const ENTRIES_BUTTON_CLASS: Record<Size, string> = {
+  default: 'right-7.5 h-7 w-7',
+  large: 'right-[48px] size-9',
+}
+
+const SETTINGS_BUTTON_CLASS: Record<Size, string> = {
+  default: 'right-0.5 h-7 w-7',
+  large: 'right-[14px] size-9',
+}
+
+const ICON_CLASS: Record<Size, string> = {
+  default: 'h-3.5 w-3.5',
+  large: 'h-4 w-4',
+}
 
 export function WindowTitleBar({
   title,
+  children,
+  size = 'default',
   onOpenEntries,
   onOpenSettings,
 }: {
-  title: string
+  title?: string
+  /** Centered content shown instead of `title`. */
+  children?: ReactNode
+  size?: Size
   onOpenEntries?: () => void
   onOpenSettings?: () => void
 }) {
   return (
     <div
       data-tauri-drag-region
-      className="relative flex h-8 shrink-0 items-center justify-center"
+      className={cn(
+        'relative flex shrink-0 items-center justify-center',
+        BAR_CLASS[size],
+      )}
     >
-      <span
-        data-tauri-drag-region
-        className="text-[13px] font-semibold text-neutral-900 select-none dark:text-neutral-50"
-      >
-        {title}
-      </span>
+      {children ?? (
+        <span
+          data-tauri-drag-region
+          className="text-[13px] font-semibold text-neutral-900 select-none dark:text-neutral-50"
+        >
+          {title}
+        </span>
+      )}
       {onOpenEntries && (
         <Button
           type="button"
@@ -30,9 +69,9 @@ export function WindowTitleBar({
           onClick={onOpenEntries}
           aria-label="Open entries"
           title="Entries"
-          className="absolute right-7.5 h-7 w-7 rounded-xl p-0 opacity-60 transition-opacity hover:bg-transparent hover:opacity-100 dark:hover:bg-transparent"
+          className={cn(ICON_BUTTON_CLASS, ENTRIES_BUTTON_CLASS[size])}
         >
-          <List className="h-3.5 w-3.5" aria-hidden />
+          <List className={ICON_CLASS[size]} aria-hidden />
         </Button>
       )}
       {onOpenSettings && (
@@ -43,9 +82,9 @@ export function WindowTitleBar({
           onClick={onOpenSettings}
           aria-label="Open settings"
           title="Settings"
-          className="absolute right-0.5 h-7 w-7 rounded-xl p-0 opacity-60 transition-opacity hover:bg-transparent hover:opacity-100 dark:hover:bg-transparent"
+          className={cn(ICON_BUTTON_CLASS, SETTINGS_BUTTON_CLASS[size])}
         >
-          <BoltIcon className="h-3.5 w-3.5" aria-hidden />
+          <BoltIcon className={ICON_CLASS[size]} aria-hidden />
         </Button>
       )}
     </div>
