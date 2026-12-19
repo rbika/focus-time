@@ -45,7 +45,7 @@ The third engine mode, alongside Timer and Stopwatch. In this mode the engine ru
 _Avoid: treating Pomodoro as a Timer preset. Do not call a Break's Type Pomodoro — a Break has no Type._
 
 **Session**:
-The work phase of a Cycle: a countdown Interval in Pomodoro mode. Completing or saving one may produce an Entry of Type Pomodoro.
+The work phase of a Cycle: a countdown Interval in Pomodoro mode. The running title labels it Focus ("Focus · 25m"); everywhere else it is Session. Completing or saving one may produce an Entry of Type Pomodoro.
 
 _Avoid: using Session for an Entry, a Timer Interval, or a Break._
 

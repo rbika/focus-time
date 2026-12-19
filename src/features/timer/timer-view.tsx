@@ -331,7 +331,7 @@ export function TimerView() {
   return (
     <div className="flex h-full flex-col">
       {titleBar(
-        <div className="grid place-items-center">
+        <div data-tauri-drag-region className="grid place-items-center">
           <CrossfadeSlot
             frame={runFade.frames.idle}
             animate={runFade.animate}
@@ -392,7 +392,7 @@ export function TimerView() {
                     variant="secondary"
                     onClick={() => void skip()}
                     aria-label="Skip break"
-                    className={cn(SECONDARY_ACTION_CLASS, 'text-base')}
+                    className={cn(SECONDARY_ACTION_CLASS, 'px-3.5 text-base')}
                   >
                     Skip
                   </Button>
@@ -402,7 +402,7 @@ export function TimerView() {
                   aria-label={
                     isRunning ? 'Pause' : isPaused ? 'Resume' : 'Start'
                   }
-                  className={cn(PRIMARY_ACTION_CLASS, onBreak && 'w-28')}
+                  className={PRIMARY_ACTION_CLASS}
                 >
                   {isRunning ? (
                     <Pause className="size-4" aria-hidden />
@@ -480,7 +480,7 @@ export function TimerView() {
                     className={cn(
                       READOUT_HEIGHT_CLASS,
                       READOUT_WIDTH_CLASS,
-                      'rounded-xl text-[52px] font-light tracking-tight',
+                      'rounded-xl px-3 text-left text-[52px] font-light tracking-tight',
                     )}
                   />
                 </CrossfadeSlot>

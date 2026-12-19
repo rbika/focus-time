@@ -26,6 +26,7 @@ function Total({
       {live ? (
         <span
           className="pulse-dot size-1.5 shrink-0 rounded-full bg-current text-neutral-300 dark:text-neutral-600"
+          role="img"
           aria-label="Running"
         />
       ) : null}

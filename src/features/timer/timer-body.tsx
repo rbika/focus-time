@@ -31,7 +31,7 @@ export function TimerBody({
   meta?: ReactNode
 }) {
   return (
-    <div className="flex h-full w-full flex-col justify-center gap-2.5 px-8">
+    <div className="flex h-full w-full flex-col gap-3.5 px-8 pt-3">
       <div
         className={`flex ${READOUT_HEIGHT_CLASS} items-center justify-between gap-6`}
       >

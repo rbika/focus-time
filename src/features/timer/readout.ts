@@ -1,4 +1,5 @@
 import type { TimerSnapshot } from '@/lib/tauri'
+// Relative `.ts` imports so `node --test` can load this module without the `@/` alias.
 import { secsToCompact } from '../../utils/time.ts'
 import { phaseLabel } from './pomodoro.ts'
 
