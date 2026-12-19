@@ -9,7 +9,7 @@ export const READOUT_HEIGHT_CLASS = 'h-[68px]'
 /** Width of the readout, so the meta row can center under it. */
 export const READOUT_WIDTH_CLASS = 'w-[284px]'
 
-/** Classes shared by the square secondary action (Cancel, Skip). */
+/** Classes shared by the secondary actions (Cancel, Skip) in idle and running. */
 export const SECONDARY_ACTION_CLASS = 'gap-1.5'
 
 /** Classes for the wide Start / Pause / Resume action. */
