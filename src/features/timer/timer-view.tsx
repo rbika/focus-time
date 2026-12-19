@@ -385,14 +385,14 @@ export function TimerView() {
                   aria-label="Cancel timer"
                   className={SECONDARY_ACTION_CLASS}
                 >
-                  <X className="size-[18px]" aria-hidden />
+                  <X className="h-3.5 w-3.5" aria-hidden />
                 </Button>
                 {onBreak ? (
                   <Button
                     variant="secondary"
                     onClick={() => void skip()}
                     aria-label="Skip break"
-                    className={cn(SECONDARY_ACTION_CLASS, 'px-3.5 text-base')}
+                    className={SECONDARY_ACTION_CLASS}
                   >
                     Skip
                   </Button>
@@ -405,9 +405,9 @@ export function TimerView() {
                   className={PRIMARY_ACTION_CLASS}
                 >
                   {isRunning ? (
-                    <Pause className="size-4" aria-hidden />
+                    <Pause className="h-3.5 w-3.5" aria-hidden />
                   ) : (
-                    <Play className="size-4 fill-current" aria-hidden />
+                    <Play className="h-3.5 w-3.5" aria-hidden />
                   )}
                   {isRunning ? 'Pause' : isPaused ? 'Resume' : 'Start'}
                 </Button>
@@ -514,7 +514,7 @@ export function TimerView() {
                   aria-label="Cancel timer"
                   className={SECONDARY_ACTION_CLASS}
                 >
-                  <X className="size-[18px]" aria-hidden />
+                  <X className="h-3.5 w-3.5" aria-hidden />
                 </Button>
                 <Button
                   onClick={() => void handleStart()}
@@ -522,7 +522,7 @@ export function TimerView() {
                   aria-label="Start"
                   className={PRIMARY_ACTION_CLASS}
                 >
-                  <Play className="size-4 fill-current" aria-hidden />
+                  <Play className="h-3.5 w-3.5" aria-hidden />
                   Start
                 </Button>
               </>
