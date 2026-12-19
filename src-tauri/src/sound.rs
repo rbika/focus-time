@@ -7,7 +7,7 @@ use tauri::{AppHandle, Manager};
 pub const NO_COMPLETION_SOUND: &str = "None";
 
 /// Bundled completion sounds shown in settings.
-pub const COMPLETION_SOUNDS: &[&str] = &["Door Bell", "Hello", "Reward", "Microwave"];
+pub const COMPLETION_SOUNDS: &[&str] = &["Door Bell", "Hello", "Reward", "Microwave", "Ding"];
 
 fn sound_resource_path(name: &str) -> Option<&'static str> {
     match name {
@@ -15,6 +15,7 @@ fn sound_resource_path(name: &str) -> Option<&'static str> {
         "Hello" => Some("sounds/hello.mp3"),
         "Reward" => Some("sounds/reward.mp3"),
         "Microwave" => Some("sounds/microwave.mp3"),
+        "Ding" => Some("sounds/ding.mp3"),
         _ => None,
     }
 }
@@ -77,9 +78,19 @@ mod tests {
     use super::*;
 
     #[test]
-    fn bundled_catalog_includes_microwave_last() {
-        assert_eq!(COMPLETION_SOUNDS.last().copied(), Some("Microwave"));
+    fn bundled_catalog_includes_ding_last() {
+        assert_eq!(COMPLETION_SOUNDS.last().copied(), Some("Ding"));
+        assert_eq!(normalize_completion_sound("Ding"), "Ding");
         assert_eq!(normalize_completion_sound("Microwave"), "Microwave");
+    }
+
+    #[test]
+    fn every_bundled_sound_has_a_resource_file() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        for name in COMPLETION_SOUNDS {
+            let path = sound_resource_path(name).expect("catalog entry has a resource path");
+            assert!(root.join(path).is_file(), "missing {path} for {name}");
+        }
     }
 
     #[test]
