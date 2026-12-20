@@ -13,9 +13,9 @@ function isNonBreakRunning(
 
 /** Elapsed seconds to overlay on persisted totals.
  *
- * Returns a stable `0` unless the engine is `running`. Zustand compares this
- * with `Object.is`, so ticks that only change `remainingSecs` or `formatted`
- * do not re-render the totals. */
+ * Returns a stable `0` unless a non-break Interval is `running`. Zustand
+ * compares this with `Object.is`, so ticks that only change `remainingSecs` or
+ * `formatted` do not re-render the totals. */
 export function selectLiveIntervalElapsedSecs(
   snapshot: LiveSnapshot | null,
 ): number {
