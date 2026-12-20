@@ -1,14 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 
-import {
-  BellIcon,
-  CircleIcon,
-  Hourglass,
-  Pause,
-  Play,
-  Timer,
-  X,
-} from 'lucide-react'
+import { BellIcon, Pause, Play, X } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { WindowTitleBar } from '@/components/window-title-bar'
@@ -20,7 +12,8 @@ import {
 } from '@/features/crossfade/use-crossfade'
 import { useDialogOverlay } from '@/features/dialog/use-dialog-overlay'
 import { DurationInput } from '@/features/timer/duration-input'
-import { MODES, ModeSwitch } from '@/features/timer/mode-switch'
+import { MODE_ICON, ModeSwitch } from '@/features/timer/mode-switch'
+import { MODES } from '@/features/timer/modes'
 import { clockLabel, runningTitle } from '@/features/timer/readout'
 import { RunningIntervalDialog } from '@/features/timer/running-interval-dialog'
 import { SessionDots } from '@/features/timer/session-dots'
@@ -327,7 +320,7 @@ export function TimerView() {
     'transition-opacity duration-200',
     isPaused && 'opacity-60',
   )
-  const ModeIcon = isStopwatch ? Timer : isPomodoro ? CircleIcon : Hourglass
+  const ModeIcon = MODE_ICON[snapshot.mode]
 
   return (
     <div className="flex h-full flex-col">

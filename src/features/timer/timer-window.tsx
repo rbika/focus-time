@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 import { Dashboard } from '@/features/dashboard/dashboard'
+import { nextMode } from '@/features/timer/modes'
 import { TimerView } from '@/features/timer/timer-view'
 import { useTimerStore } from '@/store/timer-store'
 
@@ -20,13 +21,7 @@ export function TimerWindow() {
       ) {
         return
       }
-      const nextMode =
-        snapshot.mode === 'timer'
-          ? 'stopwatch'
-          : snapshot.mode === 'stopwatch'
-            ? 'pomodoro'
-            : 'timer'
-      void useTimerStore.getState().actions.setMode(nextMode)
+      void useTimerStore.getState().actions.setMode(nextMode(snapshot.mode))
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
