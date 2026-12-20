@@ -100,7 +100,7 @@ The window opened and hidden by a tray left-click. It always shows a title row (
 _Avoid: main window. Do not treat Dashboard or the Entries list as views swapped inside this window. Do not treat a Notification click as ⌘1 or as a tray toggle. Do not cycle mode while running, paused, or Waiting._
 
 **Dashboard**:
-The footer strip of the Timer window: Today, This Week, and This Month focused-time totals (labelled Today, Week, Month), including the active interval except during a Break. While a non-break Interval is running, Today shows a live indicator. It is not a Period and has no year.
+The footer strip of the Timer window: Today, This Week, and This Month focused-time totals (labelled Today, Week, Month), including the active interval except during a Break. It is not a Period and has no year.
 
 _Avoid: Stats. Do not treat Dashboard as its own window, as a tab, or as a list of Entries. Do not put an All entries control here._
 

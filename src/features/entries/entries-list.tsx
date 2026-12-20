@@ -125,10 +125,6 @@ function RunningEntryCard({ entry }: { entry: Entry }) {
       <span className="ml-2 min-w-0 truncate text-xs text-neutral-400 dark:text-neutral-400">
         Running…
       </span>
-      <span
-        className="pulse-dot ml-auto size-1.5 shrink-0 rounded-full bg-current text-neutral-300 dark:text-neutral-600"
-        aria-hidden
-      />
     </div>
   )
 }

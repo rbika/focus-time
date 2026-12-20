@@ -23,13 +23,6 @@ export function selectLiveIntervalElapsedSecs(
   return snapshot.intervalElapsedSecs
 }
 
-/** Whether Today shows the live running indicator. Stable across ticks
- * while the engine stays running, so Dashboard does not re-render each
- * second. */
-export function isTodayLive(snapshot: LiveSnapshot | null): boolean {
-  return isNonBreakRunning(snapshot)
-}
-
 /** Adds the active interval to each Dashboard total. A zero overlay returns
  * the same object so an idle snapshot does not churn the totals. Missing
  * persisted totals count as zero so a running interval still shows. */
