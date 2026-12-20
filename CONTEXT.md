@@ -55,7 +55,7 @@ A rest phase of a Cycle — Short break or Long break. A countdown Interval in P
 _Avoid: treating a Break as focused time. Do not record a Break as an Entry._
 
 **Cycle**:
-The sequence of Sessions toward the next Long break. It returns to Session 1 when the Long break completes or is Skipped, and that Session is Waiting. Cancel also returns to Session 1, but leaves Waiting. Skip of a Short break does not reset the Cycle. The same Cycle is still the Cycle after Quit, and after leaving the Pomodoro tab while idle.
+The sequence of Sessions toward the next Long break. It returns to Session 1 when the Long break completes or is Skipped, and that Session is Waiting. Cancel also returns to Session 1, but leaves Waiting. Skip of a Short break does not reset the Cycle. The same Cycle is still the Cycle after Quit, and after switching away from Pomodoro mode while idle.
 
 _Avoid: treating a Cycle as an Entry or as focused time._
 

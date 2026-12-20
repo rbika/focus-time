@@ -1,5 +1,8 @@
 import type { TimerMode } from '@/lib/tauri'
 
+// Icons live in mode-switch.tsx (MODE_ICON) so this module stays free of
+// React imports and loads under `node --test`.
+
 /** Engine modes in cycle order (the mode switch and ⌘1 both follow it). */
 export const MODES: readonly TimerMode[] = ['timer', 'stopwatch', 'pomodoro']
 
