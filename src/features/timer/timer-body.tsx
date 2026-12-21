@@ -2,9 +2,9 @@ import type { ReactNode } from 'react'
 
 /** Large clock digits; the idle duration input is sized to match this line. */
 export const READOUT_CLASS =
-  'block text-[68px] leading-none font-light tracking-tight text-neutral-900 tabular-nums dark:text-neutral-50'
+  'block text-[40px] leading-none font-light tracking-tight text-neutral-900 tabular-nums dark:text-neutral-50'
 
-export const READOUT_HEIGHT_CLASS = 'h-[68px]'
+export const READOUT_HEIGHT_CLASS = 'h-[48px]'
 
 /**
  * Box for each stacked idle readout (Timer input, Stopwatch and Pomodoro
@@ -14,7 +14,7 @@ export const READOUT_HEIGHT_CLASS = 'h-[68px]'
 export const READOUT_SLOT_CLASS = `flex ${READOUT_HEIGHT_CLASS} items-center`
 
 /** Width of the readout, so the meta row can center under it. */
-export const READOUT_WIDTH_CLASS = 'w-[284px]'
+export const READOUT_WIDTH_CLASS = 'w-[168px]'
 
 /** Classes shared by the secondary actions (Cancel, Skip) in idle and running. */
 export const SECONDARY_ACTION_CLASS = 'gap-1.5'
@@ -37,14 +37,14 @@ export function TimerBody({
   meta?: ReactNode
 }) {
   return (
-    <div className="flex h-full w-full flex-col gap-3.5 px-8 pt-3">
+    <div className="flex h-full w-full flex-col gap-3.5 px-6 pt-3.5">
       <div
-        className={`flex ${READOUT_HEIGHT_CLASS} items-center justify-between gap-6`}
+        className={`flex ${READOUT_HEIGHT_CLASS} items-center justify-between gap-4`}
       >
         <div className="min-w-0">{readout}</div>
         <div className="flex shrink-0 items-center gap-2">{actions}</div>
       </div>
-      <div className="flex h-[26px] items-center">{meta}</div>
+      <div className="flex h-[18px] items-center">{meta}</div>
     </div>
   )
 }

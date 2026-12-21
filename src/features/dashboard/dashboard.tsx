@@ -17,7 +17,7 @@ function Total({
   seconds: number | undefined
 }) {
   return (
-    <span className="flex items-center gap-1.5">
+    <span className="flex items-center gap-1">
       <span className="text-neutral-500 dark:text-neutral-400">{label}</span>
       <span className="font-semibold text-neutral-900 tabular-nums dark:text-neutral-50">
         {formatTotal(seconds)}
@@ -36,7 +36,7 @@ export function Dashboard() {
   ]
 
   return (
-    <footer className="flex h-12 shrink-0 items-center justify-center gap-4 border-t border-neutral-200 text-[13px] select-none dark:border-neutral-800">
+    <footer className="flex h-[34px] shrink-0 items-center justify-center gap-3 border-t border-neutral-200 text-[11px] select-none dark:border-neutral-800">
       {items.map((item, index) => (
         <Fragment key={item.label}>
           {index > 0 ? (

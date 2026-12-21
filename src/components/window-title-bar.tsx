@@ -9,8 +9,9 @@ type Size = 'default' | 'large'
 
 const BAR_CLASS: Record<Size, string> = {
   default: 'h-8',
-  // Matches the main window's offset traffic lights (trafficLightPosition).
-  large: 'h-[54px]',
+  // A taller row for the main window's mode switch. The traffic lights keep
+  // their regular position, so the icons align with them, not the row.
+  large: 'h-[38px]',
 }
 
 const ICON_BUTTON_CLASS =
@@ -18,17 +19,17 @@ const ICON_BUTTON_CLASS =
 
 const ENTRIES_BUTTON_CLASS: Record<Size, string> = {
   default: 'right-7.5 h-7 w-7',
-  large: 'right-[48px] size-9',
+  large: 'top-0 right-7.5 h-7 w-7',
 }
 
 const SETTINGS_BUTTON_CLASS: Record<Size, string> = {
   default: 'right-0.5 h-7 w-7',
-  large: 'right-[14px] size-9',
+  large: 'top-0 right-0.5 h-7 w-7',
 }
 
 const ICON_CLASS: Record<Size, string> = {
   default: 'h-3.5 w-3.5',
-  large: 'h-4 w-4',
+  large: 'h-3.5 w-3.5',
 }
 
 export function WindowTitleBar({

@@ -344,11 +344,11 @@ export function TimerView() {
             <h1
               data-tauri-drag-region
               className={cn(
-                'flex items-center gap-2 text-[15px] font-semibold whitespace-nowrap text-neutral-900 select-none dark:text-neutral-50',
+                'flex items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap text-neutral-900 select-none dark:text-neutral-50',
                 dimWhenPaused,
               )}
             >
-              <ModeIcon className="h-4 w-4" aria-hidden />
+              <ModeIcon className="size-[13px]" aria-hidden />
               {runningTitle(snapshot)}
             </h1>
           </CrossfadeSlot>
@@ -411,7 +411,7 @@ export function TimerView() {
             meta={
               <div
                 className={cn(
-                  'flex w-full items-center gap-6 text-[13px] text-neutral-500 tabular-nums dark:text-neutral-400',
+                  'flex w-full items-center gap-4 text-[11px] text-neutral-500 tabular-nums dark:text-neutral-400',
                   dimWhenPaused,
                 )}
                 aria-live="polite"
@@ -472,7 +472,7 @@ export function TimerView() {
                     className={cn(
                       READOUT_HEIGHT_CLASS,
                       READOUT_WIDTH_CLASS,
-                      'rounded-xl px-3 text-left text-[52px] font-light tracking-tight',
+                      'rounded-lg px-2 text-center text-[34px] font-light tracking-tight',
                     )}
                   />
                 </CrossfadeSlot>
@@ -524,7 +524,10 @@ export function TimerView() {
                 frame={modeFade.frames.timer}
                 animate={modeFade.animate}
                 mounted={modeFade.mounted.timer && configuredPresets.length > 0}
-                className={cn('flex justify-center gap-2', READOUT_WIDTH_CLASS)}
+                className={cn(
+                  'flex justify-center gap-1.5',
+                  READOUT_WIDTH_CLASS,
+                )}
               >
                 {configuredPresets.map(({ index, secs }) => (
                   <button
@@ -532,7 +535,7 @@ export function TimerView() {
                     type="button"
                     onClick={() => applyPreset(secs)}
                     aria-label={`Use preset ${secsToCompact(secs)}`}
-                    className="h-[26px] min-w-0 rounded-full bg-neutral-100 px-3 text-[13px] text-neutral-700 transition-colors hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700"
+                    className="h-[18px] min-w-0 rounded-full bg-neutral-100 px-2 text-[11px] text-neutral-700 transition-colors hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700"
                   >
                     {secsToCompact(secs)}
                   </button>
