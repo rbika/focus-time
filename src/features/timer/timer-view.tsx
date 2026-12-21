@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 
-import { BellIcon, Pause, Play, X } from 'lucide-react'
+import { Pause, Play, X } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { WindowTitleBar } from '@/components/window-title-bar'
@@ -12,6 +12,7 @@ import {
 } from '@/features/crossfade/use-crossfade'
 import { useDialogOverlay } from '@/features/dialog/use-dialog-overlay'
 import { DurationInput } from '@/features/timer/duration-input'
+import { EndsLabel } from '@/features/timer/ends-label'
 import { MODE_ICON, ModeSwitch } from '@/features/timer/mode-switch'
 import { MODES } from '@/features/timer/modes'
 import { clockLabel, runningTitle } from '@/features/timer/readout'
@@ -433,10 +434,7 @@ export function TimerView() {
                         isBreak={onBreak}
                       />
                     ) : null}
-                    <span className="flex shrink-0 items-center gap-1.5">
-                      <BellIcon className="size-3.5" aria-hidden />
-                      {clockLabel('ends', snapshot, now)}
-                    </span>
+                    <EndsLabel label={clockLabel('ends', snapshot, now)} />
                   </>
                 )}
               </div>

@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
-import { clockLabel, runningTitle, sessionDotStates } from './readout.ts'
+import {
+  clockLabel,
+  clockLabelSamples,
+  runningTitle,
+  sessionDotStates,
+} from './readout.ts'
 
 describe('runningTitle', () => {
   it('names a Timer with its duration', () => {
@@ -69,6 +74,19 @@ describe('clockLabel', () => {
       assert.equal(clockLabel('started', snapshot, now, hhmm), 'Started --:--')
       assert.equal(clockLabel('ends', snapshot, now, hhmm), 'Ends --:--')
     }
+  })
+})
+
+describe('clockLabelSamples', () => {
+  const hhmm = (date: Date) =>
+    `${date.getHours()}:${String(date.getMinutes()).padStart(2, '0')}`
+
+  it('covers the placeholder and a morning and evening time', () => {
+    assert.deepEqual(clockLabelSamples('ends', hhmm), [
+      'Ends --:--',
+      'Ends 10:59',
+      'Ends 22:59',
+    ])
   })
 })
 

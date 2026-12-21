@@ -47,6 +47,23 @@ export function clockLabel(
   return `${prefix} ${format(new Date(now.getTime() + offsetSecs * 1000))}`
 }
 
+/**
+ * Every widest-case string a clock label can show: the placeholder plus a
+ * two-digit morning and evening hour (covers AM/PM and 24-hour clocks), so a
+ * slot sized to fit all of them never resizes as the time changes.
+ */
+export function clockLabelSamples(
+  kind: ClockKind,
+  format: (date: Date) => string = localHourMinute,
+): string[] {
+  const prefix = CLOCK_PREFIX[kind]
+  return [
+    `${prefix} --:--`,
+    `${prefix} ${format(new Date(2000, 0, 1, 10, 59))}`,
+    `${prefix} ${format(new Date(2000, 0, 1, 22, 59))}`,
+  ]
+}
+
 export type SessionDotState = 'completed' | 'current' | 'upcoming'
 
 /** One state per Session in the Cycle. A Break has no current Session. */
