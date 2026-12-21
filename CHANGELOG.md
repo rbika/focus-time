@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v1.19.0
+
+### New
+
+- Stopwatch now shows when the current Interval started.
+
+### Improved
+
+- The Timer window has a new, more compact layout, with Dashboard as a footer below the timer.
+- Switch between Timer, Stopwatch, and Pomodoro with a single button that cycles through them.
+
 ## v1.18.0
 
 ### Improved
