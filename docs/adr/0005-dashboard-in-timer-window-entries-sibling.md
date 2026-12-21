@@ -1,5 +1,7 @@
 # Dashboard lives in the Timer window; Entries is a sibling window
 
+_The "timer left, Dashboard right" layout is superseded by ADR-0006 (Dashboard footer strip). The Entries sibling window still stands._
+
 Stats as a swapped view inside the Timer window (Dashboard | Entries tabs, chart/hourglass toggle, animated resize, last-view) is retired. The Timer window is always timer on the left and Dashboard on the right. The Entries list and Entry editor move to a Settings-shaped sibling window, opened from a title-bar icon.
 
 Keeping both surfaces in one window forced a compact list, a view swap, and hiding the timer to review history. Putting Dashboard beside the timer makes focused-time totals visible while an Interval is in flight. Entries needs add/edit/Period/scroll, which fits a separate window like Settings — not a second tab in a tray-sized popup.

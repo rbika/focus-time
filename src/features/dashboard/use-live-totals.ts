@@ -5,8 +5,8 @@ import {
 import { useTotals } from '@/features/dashboard/use-totals'
 import { useTimerStore } from '@/store/timer-store'
 
-/** Persisted Dashboard totals plus the active interval while the engine is
- * running. */
+/** Persisted Dashboard totals plus the active interval while a non-break
+ * Interval is running. */
 export function useLiveTotals() {
   const totals = useTotals()
   const intervalElapsedSecs = useTimerStore((s) =>

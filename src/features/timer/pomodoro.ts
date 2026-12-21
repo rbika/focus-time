@@ -7,5 +7,5 @@ export function isBreakPhase(phase: PomodoroPhase | null | undefined): boolean {
 export function phaseLabel(phase: PomodoroPhase | null | undefined): string {
   if (phase === 'shortBreak') return 'Short break'
   if (phase === 'longBreak') return 'Long break'
-  return 'Session'
+  return 'Focus'
 }

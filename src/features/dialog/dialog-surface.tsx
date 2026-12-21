@@ -31,7 +31,7 @@ export function DialogSurface({
     <div
       className={
         belowTitleBar
-          ? 'fixed inset-x-0 top-8 bottom-0 z-50'
+          ? 'fixed inset-x-0 top-[38px] bottom-0 z-50'
           : 'fixed inset-0 z-50'
       }
     >

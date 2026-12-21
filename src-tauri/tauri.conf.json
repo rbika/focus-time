@@ -14,8 +14,8 @@
       {
         "label": "main",
         "title": "Focus Time",
-        "width": 456,
-        "height": 268,
+        "width": 420,
+        "height": 190,
         "resizable": false,
         "fullscreen": false,
         "visible": false,

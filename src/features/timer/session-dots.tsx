@@ -1,29 +1,35 @@
+import {
+  sessionDotStates,
+  type SessionDotState,
+} from '@/features/timer/readout'
+import { cn } from '@/utils/cn'
+
 type Props = {
   completed: number
   total: number
+  isBreak: boolean
 }
 
-export function SessionDots({ completed, total }: Props) {
-  const count = total
+const DOT_CLASS: Record<SessionDotState, string> = {
+  completed: 'bg-neutral-900 dark:bg-neutral-50',
+  current:
+    'bg-neutral-900 ring-2 ring-neutral-200 dark:bg-neutral-50 dark:ring-neutral-700',
+  upcoming: 'bg-neutral-200 dark:bg-neutral-700',
+}
+
+export function SessionDots({ completed, total, isBreak }: Props) {
   return (
     <ol
-      className="flex items-center justify-center gap-1.5"
-      aria-label={`${completed} of ${count} Sessions until the long break`}
+      className="flex shrink-0 items-center gap-1.5"
+      aria-label={`${completed} of ${total} Sessions until the long break`}
     >
-      {Array.from({ length: count }, (_, index) => {
-        const filled = index < completed
-        return (
-          <li
-            key={index}
-            className={
-              filled
-                ? 'size-1.5 rounded-full bg-neutral-900 dark:bg-neutral-50'
-                : 'size-1.5 rounded-full bg-neutral-300 dark:bg-neutral-600'
-            }
-            aria-hidden
-          />
-        )
-      })}
+      {sessionDotStates(completed, total, isBreak).map((state, index) => (
+        <li
+          key={index}
+          className={cn('size-[5px] rounded-full', DOT_CLASS[state])}
+          aria-hidden
+        />
+      ))}
     </ol>
   )
 }
