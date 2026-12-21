@@ -20,6 +20,8 @@ const CLOCK_PREFIX: Record<ClockKind, string> = {
   ends: 'Ends',
 }
 
+const CLOCK_PLACEHOLDER = '--:--'
+
 function localHourMinute(date: Date): string {
   return date.toLocaleTimeString(undefined, {
     hour: 'numeric',
@@ -41,7 +43,7 @@ export function clockLabel(
   format: (date: Date) => string = localHourMinute,
 ): string {
   const prefix = CLOCK_PREFIX[kind]
-  if (snapshot.status !== 'running') return `${prefix} --:--`
+  if (snapshot.status !== 'running') return `${prefix} ${CLOCK_PLACEHOLDER}`
   const offsetSecs =
     kind === 'started' ? -snapshot.intervalElapsedSecs : snapshot.remainingSecs
   return `${prefix} ${format(new Date(now.getTime() + offsetSecs * 1000))}`
@@ -58,7 +60,7 @@ export function clockLabelSamples(
 ): string[] {
   const prefix = CLOCK_PREFIX[kind]
   return [
-    `${prefix} --:--`,
+    `${prefix} ${CLOCK_PLACEHOLDER}`,
     `${prefix} ${format(new Date(2000, 0, 1, 10, 59))}`,
     `${prefix} ${format(new Date(2000, 0, 1, 22, 59))}`,
   ]
